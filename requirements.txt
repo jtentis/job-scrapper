@@ -1,0 +1,7 @@
+python-jobspy==1.1.82
+pandas==2.2.0
+Flask==3.0.0
+beautifulsoup4==4.12.2
+requests==2.31.0
+pydantic==2.5.0
+numpy==1.26.3

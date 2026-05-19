@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobSpy - Job Search Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🔍 JobSpy Dashboard</h1>
+                <div class="header-info">
+                    <span id="jobs-count" class="info-badge">Loading...</span>
+                    <span id="last-updated" class="info-badge">--</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Sidebar Filters -->
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <h3>Search</h3>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        class="search-input" 
+                        placeholder="Search jobs, companies..."
+                    >
+                </div>
+
+                <div class="filter-section">
+                    <h3>Filters</h3>
+                    
+                    <div class="filter-group">
+                        <label>Location</label>
+                        <input 
+                            type="text" 
+                            id="location-filter" 
+                            class="filter-input" 
+                            placeholder="e.g., San Francisco"
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Job Type</label>
+                        <select id="job-type-filter" class="filter-input">
+                            <option value="">All Types</option>
+                            <option value="fulltime">Full-time</option>
+                            <option value="parttime">Part-time</option>
+                            <option value="internship">Internship</option>
+                            <option value="contract">Contract</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>
+                            <input type="checkbox" id="remote-filter">
+                            Remote Only
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Minimum Salary</label>
+                        <input 
+                            type="number" 
+                            id="min-salary-filter" 
+                            class="filter-input" 
+                            placeholder="0"
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Maximum Salary</label>
+                        <input 
+                            type="number" 
+                            id="max-salary-filter" 
+                            class="filter-input" 
+                            placeholder="999999"
+                        >
+                    </div>
+
+                    <button id="reset-filters-btn" class="btn btn-secondary">Reset Filters</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <section class="content">
+                <!-- Toolbar -->
+                <div class="toolbar">
+                    <div class="sort-controls">
+                        <label for="sort-select">Sort by:</label>
+                        <select id="sort-select" class="sort-select">
+                            <option value="date_newest">Newest First</option>
+                            <option value="date_oldest">Oldest First</option>
+                            <option value="salary_highest">Highest Salary</option>
+                            <option value="salary_lowest">Lowest Salary</option>
+                        </select>
+                    </div>
+                    <div class="result-info" id="result-info">0 jobs found</div>
+                </div>
+
+                <!-- Jobs List -->
+                <div class="jobs-container" id="jobs-container">
+                    <div class="loading">Loading jobs...</div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Job Detail Modal -->
+    <div id="job-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div id="modal-body">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
