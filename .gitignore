@@ -33,7 +33,7 @@ wheels/
 
 # Project specific
 jobs.csv
-jobs.json
+# jobs.json
 *.log
 
 # Flask

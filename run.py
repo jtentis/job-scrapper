@@ -7,7 +7,7 @@ from scraper import scrape_and_export
 if __name__ == "__main__":
     jobs = scrape_and_export(
         site_name=["indeed"],
-        search_term="(analista OR analista de dados) AND (python OR sql)",
+        search_term="analista",
         location="Brazil",
         results_wanted=100,
         hours_old=72,
